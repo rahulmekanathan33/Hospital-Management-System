@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🏥 Hospital Management System</h1>
+                <p class="tagline">Advanced Healthcare Solutions</p>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="nav-btn" onclick="showSection('patients')">Patients</button>
+            <button class="nav-btn" onclick="showSection('doctors')">Doctors</button>
+            <button class="nav-btn" onclick="showSection('appointments')">Appointments</button>
+            <button class="nav-btn" onclick="showSection('departments')">Departments</button>
+            <button class="nav-btn" onclick="showSection('billing')">Billing</button>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="total-patients">0</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍⚕️</div>
+                    <div class="stat-info">
+                        <h3 id="total-doctors">0</h3>
+                        <p>Total Doctors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3 id="total-appointments">0</h3>
+                        <p>Appointments Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <h3 id="total-departments">0</h3>
+                        <p>Departments</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <button onclick="showSection('patients')" class="action-btn">Register Patient</button>
+                    <button onclick="showSection('appointments')" class="action-btn">Book Appointment</button>
+                    <button onclick="showSection('doctors')" class="action-btn">Add Doctor</button>
+                    <button onclick="showSection('billing')" class="action-btn">Generate Bill</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patients Section -->
+        <section id="patients" class="content-section">
+            <h2>Patient Management</h2>
+            <div class="form-container">
+                <h3>Register New Patient</h3>
+                <form id="patient-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" name="age" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Group</label>
+                            <select name="blood_group">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea name="address" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Register Patient</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Registered Patients</h3>
+                <div class="search-box">
+                    <input type="text" id="patient-search" placeholder="Search patients...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                            <th>Blood Group</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patients-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="content-section">
+            <h2>Doctor Management</h2>
+            <div class="form-container">
+                <h3>Add New Doctor</h3>
+                <form id="doctor-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Doctor Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Specialization</label>
+                            <input type="text" name="specialization" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Gynecology">Gynecology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="ENT">ENT</option>
+                                <option value="General Medicine">General Medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Experience (years)</label>
+                            <input type="number" name="experience" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Qualification</label>
+                        <input type="text" name="qualification" placeholder="e.g., MBBS, MD">
+                    </div>
+                    <button type="submit" class="submit-btn">Add Doctor</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Doctor List</h3>
+                <div class="search-box">
+                    <input type="text" id="doctor-search" placeholder="Search doctors...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                            <th>Experience</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctors-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="content-section">
+            <h2>Appointment Management</h2>
+            <div class="form-container">
+                <h3>Book New Appointment</h3>
+                <form id="appointment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" name="patient_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Doctor Name</label>
+                            <input type="text" name="doctor_name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Gynecology">Gynecology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="ENT">ENT</option>
+                                <option value="General Medicine">General Medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Appointment Date</label>
+                            <input type="date" name="date" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" name="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select name="status">
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason for Visit</label>
+                        <textarea name="reason" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Book Appointment</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Appointment Schedule</h3>
+                <div class="search-box">
+                    <input type="text" id="appointment-search" placeholder="Search appointments...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Departments Section -->
+        <section id="departments" class="content-section">
+            <h2>Department Management</h2>
+            <div class="form-container">
+                <h3>Add New Department</h3>
+                <form id="department-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Head of Department</label>
+                            <input type="text" name="head" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Floor Number</label>
+                            <input type="number" name="floor" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Beds</label>
+                            <input type="number" name="beds" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Department</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Department List</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Department Name</th>
+                            <th>Head</th>
+                            <th>Floor</th>
+                            <th>Total Beds</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="departments-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="billing" class="content-section">
+            <h2>Billing Management</h2>
+            <div class="form-container">
+                <h3>Generate Bill</h3>
+                <form id="billing-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" name="patient_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Bill Date</label>
+                            <input type="date" name="date" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Consultation Fee</label>
+                            <input type="number" name="consultation_fee" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Medicine Cost</label>
+                            <input type="number" name="medicine_cost" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Lab Tests Cost</label>
+                            <input type="number" name="lab_cost" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Room Charges</label>
+                            <input type="number" name="room_charges" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Other Charges</label>
+                            <input type="number" name="other_charges" step="0.01" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select name="payment_method" required>
+                                <option value="">Select Method</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Card</option>
+                                <option value="Insurance">Insurance</option>
+                                <option value="Online">Online Payment</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Generate Bill</button>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <h3>Billing Records</h3>
+                <div class="search-box">
+                    <input type="text" id="billing-search" placeholder="Search bills...">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Patient Name</th>
+                            <th>Date</th>
+                            <th>Total Amount</th>
+                            <th>Payment Method</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billing-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Hospital Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'dashboard') {
+                loadDashboardStats();
+            } else if (sectionId === 'patients') {
+                loadPatients();
+            } else if (sectionId === 'doctors') {
+                loadDoctors();
+            } else if (sectionId === 'appointments') {
+                loadAppointments();
+            } else if (sectionId === 'departments') {
+                loadDepartments();
+            } else if (sectionId === 'billing') {
+                loadBilling();
+            }
+        }
+
+        // Load Dashboard Stats
+        function loadDashboardStats() {
+            fetch('/api/stats')
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('total-patients').textContent = data.patients || 0;
+                    document.getElementById('total-doctors').textContent = data.doctors || 0;
+                    document.getElementById('total-appointments').textContent = data.appointments || 0;
+                    document.getElementById('total-departments').textContent = data.departments || 0;
+                });
+        }
+
+        // Patient Form
+        document.getElementById('patient-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/patients', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Patient registered successfully!');
+                this.reset();
+                loadPatients();
+            });
+        });
+
+        function loadPatients() {
+            fetch('/api/patients')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('patients-table');
+                    tbody.innerHTML = data.map(p => `
+                        <tr>
+                            <td>${p.id}</td>
+                            <td>${p.name}</td>
+                            <td>${p.age}</td>
+                            <td>${p.gender}</td>
+                            <td>${p.phone}</td>
+                            <td>${p.blood_group || 'N/A'}</td>
+                            <td><button class="delete-btn" onclick="deleteItem('patients', ${p.id})">Delete</button></td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        // Doctor Form
+        document.getElementById('doctor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/doctors', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Doctor added successfully!');
+                this.reset();
+                loadDoctors();
+            });
+        });
+
+        function loadDoctors() {
+            fetch('/api/doctors')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('doctors-table');
+                    tbody.innerHTML = data.map(d => `
+                        <tr>
+                            <td>${d.id}</td>
+                            <td>${d.name}</td>
+                            <td>${d.specialization}</td>
+                            <td>${d.department}</td>
+                            <td>${d.phone}</td>
+                            <td>${d.experience} years</td>
+                            <td><button class="delete-btn" onclick="deleteItem('doctors', ${d.id})">Delete</button></td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        // Appointment Form
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/appointments', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Appointment booked successfully!');
+                this.reset();
+                loadAppointments();
+            });
+        });
+
+        function loadAppointments() {
+            fetch('/api/appointments')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('appointments-table');
+                    tbody.innerHTML = data.map(a => `
+                        <tr>
+                            <td>${a.id}</td>
+                            <td>${a.patient_name}</td>
+                            <td>${a.doctor_name}</td>
+                            <td>${a.department}</td>
+                            <td>${a.date}</td>
+                            <td>${a.time}</td>
+                            <td><span class="status-badge">${a.status}</span></td>
+                            <td><button class="delete-btn" onclick="deleteItem('appointments', ${a.id})">Delete</button></td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        // Department Form
+        document.getElementById('department-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/departments', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Department added successfully!');
+                this.reset();
+                loadDepartments();
+            });
+        });
+
+        function loadDepartments() {
+            fetch('/api/departments')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('departments-table');
+                    tbody.innerHTML = data.map(d => `
+                        <tr>
+                            <td>${d.id}</td>
+                            <td>${d.name}</td>
+                            <td>${d.head}</td>
+                            <td>${d.floor}</td>
+                            <td>${d.beds}</td>
+                            <td><button class="delete-btn" onclick="deleteItem('departments', ${d.id})">Delete</button></td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        // Billing Form
+        document.getElementById('billing-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            fetch('/api/billing', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Bill generated successfully!');
+                this.reset();
+                loadBilling();
+            });
+        });
+
+        function loadBilling() {
+            fetch('/api/billing')
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.getElementById('billing-table');
+                    tbody.innerHTML = data.map(b => `
+                        <tr>
+                            <td>${b.id}</td>
+                            <td>${b.patient_name}</td>
+                            <td>${b.date}</td>
+                            <td>$${b.total_amount}</td>
+                            <td>${b.payment_method}</td>
+                            <td><button class="delete-btn" onclick="deleteItem('billing', ${b.id})">Delete</button></td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        // Delete Function
+        function deleteItem(endpoint, id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                fetch(`/api/${endpoint}/${id}`, {method: 'DELETE'})
+                    .then(res => res.json())
+                    .then(data => {
+                        alert('Deleted successfully!');
+                        if (endpoint === 'patients') loadPatients();
+                        else if (endpoint === 'doctors') loadDoctors();
+                        else if (endpoint === 'appointments') loadAppointments();
+                        else if (endpoint === 'departments') loadDepartments();
+                        else if (endpoint === 'billing') loadBilling();
+                    });
+            }
+        }
+
+        // Load initial data
+        loadDashboardStats();
+    </script>
+</body>
+</html>
